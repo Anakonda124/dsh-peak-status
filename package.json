@@ -1,0 +1,49 @@
+{
+  "name": "dsh-peak-status",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Индикатор часа пика DeepSeek в шапке DSH Web GUI: показывает, действует ли сейчас пиковая цена API (по Пекину — будни 09:00–12:00 и 14:00–18:00), а часы, окна и обратный отсчёт выводятся в московском времени (МСК). · Peak-hour chip for the DSH web GUI, with the clock and peak windows rendered in Moscow time.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "cordis.patch.yml",
+    "locale",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepack": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node --check src/index.js && node --check src/client.js",
+    "test": "node scripts/test-peak.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "harness",
+    "dsh-plugin",
+    "peak",
+    "pricing",
+    "status",
+    "moscow",
+    "web-ui"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  }
+}

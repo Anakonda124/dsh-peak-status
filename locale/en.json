@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Peak-hour status",
+    "description": "Header chip showing whether DeepSeek API peak pricing is active right now, with the clock and peak windows in Moscow time."
+  }
+}
